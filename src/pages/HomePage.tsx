@@ -1,6 +1,6 @@
 import HeroCardHand from "@/components/sections/hero/HeroCardHand";
 import AboutPortraitHistory from "@/components/sections/about/AboutPortraitHistory";
-import FeaturesParticleBento from "@/components/sections/features/FeaturesParticleBento";
+import FeaturesToolStackList from "@/components/sections/features/FeaturesToolStackList";
 import SocialProofAvatarTicker from "@/components/sections/social-proof/SocialProofAvatarTicker";
 import FaqStickyBooking from "@/components/sections/faq/FaqStickyBooking";
 import ContactVisitCallingCard from "@/components/sections/contact/ContactVisitCallingCard";
@@ -114,8 +114,8 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="services" data-webild-section="FeaturesParticleBento" data-webild-section-id="FeaturesParticleBento-1" data-section="services">
-        <FeaturesParticleBento
+      <div id="services" data-webild-section="FeaturesToolStackList" data-webild-section-id="FeaturesToolStackList-1" data-section="services">
+        <FeaturesToolStackList
           titleQuiet="How we help"
           title="you grow."
           toolsLabel="Your agent toolkit"
