@@ -19,6 +19,10 @@ export default function Layout() {
               href: "#services"
             },
             {
+              name: "Stories",
+              href: "#testimonial-quote-grid-1"
+            },
+            {
               name: "FAQ",
               href: "#contact"
             }
@@ -73,6 +77,10 @@ export default function Layout() {
             {
               text: "Support",
               href: "#services"
+            },
+            {
+              text: "Stories",
+              href: "#testimonial-quote-grid-1"
             },
             {
               text: "FAQ",

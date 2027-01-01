@@ -1,12 +1,11 @@
 import HeroCardHand from "@/components/sections/hero/HeroCardHand";
 import AboutPortraitHistory from "@/components/sections/about/AboutPortraitHistory";
-import FeaturesParticleBento from "@/components/sections/features/FeaturesParticleBento";
+import FeaturesToolStackList from "@/components/sections/features/FeaturesToolStackList";
+import TestimonialQuoteGrid from "@/components/sections/testimonial/TestimonialQuoteGrid";
 import SocialProofAvatarTicker from "@/components/sections/social-proof/SocialProofAvatarTicker";
 import FaqStickyBooking from "@/components/sections/faq/FaqStickyBooking";
 import ContactVisitCallingCard from "@/components/sections/contact/ContactVisitCallingCard";
 import LaunchfolioLoader from "@/components/kit/LaunchfolioLoader";
-import ScrollPacedVideo from "@/components/animation/ScrollPacedVideo";
-import Media from "@/components/kit/Media";
 
 export default function HomePage() {
   return (
@@ -49,26 +48,6 @@ export default function HomePage() {
             }
           ]}
         />
-      </div>
-
-      <div id="walkthrough" data-webild-section="ScrollPacedVideo" data-webild-section-id="ScrollPacedVideo-1" data-section="walkthrough">
-        <section aria-label="Isaiah's team" className="relative border-b border-border">
-          <ScrollPacedVideo
-            videoSrc="https://storage.googleapis.com/webild/default/templates/videos/office/film.mp4"
-            posterSrc="https://storage.googleapis.com/webild/default/templates/videos/office/poster.webp"
-            scrollLength="200vh"
-          >
-            <div className="flex h-full w-full items-center justify-center bg-black/40 px-[var(--gutter)]">
-              <Media
-                src="https://storage.googleapis.com/webild/generated/logos/0b872b83-1ac0-4a87-8983-26b34d305976-1798773106419.png"
-                alt="Isaiah's team"
-                loading="eager"
-                decoding="async"
-                className="h-auto max-h-[40svh] w-[clamp(10rem,28vw,22rem)] object-contain drop-shadow-[0_12px_32px_rgba(0,0,0,0.45)]"
-              />
-            </div>
-          </ScrollPacedVideo>
-        </section>
       </div>
 
       <div id="about" data-webild-section="AboutPortraitHistory" data-webild-section-id="AboutPortraitHistory-1" data-section="about">
@@ -114,8 +93,8 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="services" data-webild-section="FeaturesParticleBento" data-webild-section-id="FeaturesParticleBento-1" data-section="services">
-        <FeaturesParticleBento
+      <div id="services" data-webild-section="FeaturesToolStackList" data-webild-section-id="FeaturesToolStackList-1" data-section="services">
+        <FeaturesToolStackList
           titleQuiet="How we help"
           title="you grow."
           toolsLabel="Your agent toolkit"
@@ -180,6 +159,62 @@ export default function HomePage() {
               title: "Leadership pathway",
               description: "Earn the opportunity to mentor new agents and build your own producing branch.",
               icon: "award"
+            }
+          ]}
+        />
+      </div>
+
+      <div id="testimonial-quote-grid-1" data-webild-section="TestimonialQuoteGrid" data-webild-section-id="TestimonialQuoteGrid-1" data-section="testimonial-quote-grid-1">
+        <TestimonialQuoteGrid
+          titleQuiet="Hear from the people"
+          title="building here."
+          proofLabel="100+ team members"
+          items={[
+            {
+              quote: "Isaiah's coaching pushed me past goals I did not think I could hit.",
+              highlight: "pushed me past goals",
+              name: "Natalie Reid",
+              role: "Top producer",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiling-businesswoman-looking-through-window_1262-1977.jpg",
+              imageAlt: "Smiling Businesswoman Looking Through Window"
+            },
+            {
+              quote: "I came for the income, and stayed for the accountability and culture.",
+              highlight: "accountability and culture.",
+              name: "Daniel Carter",
+              role: "Team lead",
+              imageSrc: "https://img.b2bpic.net/free-photo/full-length-portrait-young-man-jacket-posing-camera-with-broad-smile-hands-crossed-isolated-gray_171337-621.jpg",
+              imageAlt: "Full-length portrait of young man in jacket posing on camera with broad smile, and hands crossed, isolated over gray"
+            },
+            {
+              quote: "The mentorship gave me a clear plan while I still put my family first.",
+              highlight: "put my family first.",
+              name: "Hannah Brooks",
+              role: "Licensed agent",
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-confident-corporate-woman-professional-entrepreneur-smiling-cross-arms-chest-smiling-enthusiastic-standing-white-background_1258-85600.jpg",
+              imageAlt: "Close up of confident corporate woman, professional entrepreneur smiling, cross arms on chest and smiling enthusiastic, standing over white background."
+            },
+            {
+              quote: "Steady training and honest encouragement from day one.",
+              name: "Andre Barnes",
+              role: "Associate",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiling-handsome-bearded-african-american-businessman-brown-classic-jacket-isolated-dark-background_613910-6626.jpg",
+              imageAlt: "Smiling handsome bearded African-American businessman in a brown classic jacket. Isolated on a dark background."
+            },
+            {
+              quote: "Faith and financial leadership sit side by side here.",
+              highlight: "Faith and financial leadership",
+              name: "Imogen Foster",
+              role: "Senior partner",
+              imageSrc: "https://img.b2bpic.net/free-photo/fashion-portrait-young-elegant-woman_1328-4106.jpg",
+              imageAlt: "Fashion portrait of young elegant woman"
+            },
+            {
+              quote: "The step-by-step licensing guidance helped me move from my old job and protect families full time.",
+              name: "Ethan Bennett",
+              role: "Life insurance agent",
+              imageSrc: "https://img.b2bpic.net/free-photo/smiling-man-suit-looking-camera_23-2148112202.jpg",
+              imageAlt: "Smiling man in suit looking at camera "
             }
           ]}
         />
