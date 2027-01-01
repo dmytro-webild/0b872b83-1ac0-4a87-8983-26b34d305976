@@ -53,7 +53,7 @@ export default function HomePage() {
 
       <div id="walkthrough" data-webild-section="ScrollPacedVideo" data-webild-section-id="ScrollPacedVideo-1" data-section="walkthrough" className="border-b border-border">
         <ScrollPacedVideo
-          videoSrc="video://film/sleek dark modern executive office interior for a life insurance team with warm golden ambient lighting, dark wood conference table, floor-to-ceiling windows, and city skyline view at dusk"
+          videoSrc="https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/generated/videos/chat-0b872b83-1ac0-4a87-8983-26b34d305976-1798774304642.mp4"
           scrollLength="200vh"
           stillOnReducedMotion
         >
