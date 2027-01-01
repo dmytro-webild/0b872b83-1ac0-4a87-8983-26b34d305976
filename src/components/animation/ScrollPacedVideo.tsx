@@ -186,8 +186,8 @@ const ScrollPacedVideo = ({
             />
           ) : (
             <img
-              src="https://images.pexels.com/photos/39219673/pexels-photo-39219673.jpeg?auto=compress&cs=tinysrgb&w=1200"
-              alt=""
+              src="https://img.b2bpic.net/free-photo/adult-women-working-office_23-2148499897.jpg"
+              alt="modern professional office interior"
               className="absolute inset-0 w-full h-full object-cover"
             />
           )}
