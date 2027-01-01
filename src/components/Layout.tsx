@@ -58,7 +58,7 @@ export default function Layout() {
           socials={[
             {
               text: "Instagram",
-              href: "https://www.instagram.com/theisaiahstein?dmpr=MWt3cTJsMGE2a2loZw%3D%3D&utm_source=qr"
+              href: "https://www.instagram.com/theisaiahstein/"
             },
             {
               text: "Calendly",

@@ -83,7 +83,7 @@ export default function HomePage() {
           socials={[
             {
               text: "Instagram",
-              href: "https://www.instagram.com/theisaiahstein?dmpr=MWt3cTJsMGE2a2loZw%3D%3D&utm_source=qr"
+              href: "https://www.instagram.com/theisaiahstein/"
             },
             {
               text: "Calendly",
@@ -304,7 +304,7 @@ export default function HomePage() {
             {
               label: "Instagram",
               value: "@theisaiahstein",
-              href: "https://www.instagram.com/theisaiahstein?dmpr=MWt3cTJsMGE2a2loZw%3D%3D&utm_source=qr"
+              href: "https://www.instagram.com/theisaiahstein/"
             },
             {
               label: "Book a call",
