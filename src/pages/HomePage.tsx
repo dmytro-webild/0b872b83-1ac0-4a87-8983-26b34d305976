@@ -1,12 +1,12 @@
 import HeroCardHand from "@/components/sections/hero/HeroCardHand";
+import ScrollPacedVideo from "@/components/animation/ScrollPacedVideo";
+import Media from "@/components/kit/Media";
 import AboutPortraitHistory from "@/components/sections/about/AboutPortraitHistory";
-import FeaturesParticleBento from "@/components/sections/features/FeaturesParticleBento";
+import FeaturesToolStackList from "@/components/sections/features/FeaturesToolStackList";
 import SocialProofAvatarTicker from "@/components/sections/social-proof/SocialProofAvatarTicker";
 import FaqStickyBooking from "@/components/sections/faq/FaqStickyBooking";
 import ContactVisitCallingCard from "@/components/sections/contact/ContactVisitCallingCard";
 import LaunchfolioLoader from "@/components/kit/LaunchfolioLoader";
-import ScrollPacedVideo from "@/components/animation/ScrollPacedVideo";
-import Media from "@/components/kit/Media";
 
 export default function HomePage() {
   return (
@@ -51,24 +51,25 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="walkthrough" data-webild-section="ScrollPacedVideo" data-webild-section-id="ScrollPacedVideo-1" data-section="walkthrough">
-        <section aria-label="Isaiah's team" className="relative border-b border-border">
-          <ScrollPacedVideo
-            videoSrc="https://storage.googleapis.com/webild/default/templates/videos/office/film.mp4"
-            posterSrc="https://storage.googleapis.com/webild/default/templates/videos/office/poster.webp"
-            scrollLength="200vh"
+      <div id="walkthrough" data-webild-section="ScrollPacedVideo" data-webild-section-id="ScrollPacedVideo-1" data-section="walkthrough" className="border-b border-border">
+        <ScrollPacedVideo
+          videoSrc="https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/generated/videos/chat-0b872b83-1ac0-4a87-8983-26b34d305976-1798774304642.mp4"
+          scrollLength="200vh"
+          stillOnReducedMotion
+        >
+          <section
+            aria-label="Isaiah's team office walkthrough"
+            className="flex h-full w-full items-center justify-center bg-[radial-gradient(circle_at_center,color-mix(in_srgb,var(--background)_58%,transparent)_0%,color-mix(in_srgb,var(--background)_30%,transparent)_60%,color-mix(in_srgb,var(--background)_55%,transparent)_100%)] px-[var(--gutter)]"
           >
-            <div className="flex h-full w-full items-center justify-center bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.58)_0%,rgba(0,0,0,0.36)_55%,rgba(0,0,0,0.56)_100%)] px-[var(--gutter)]">
-              <Media
-                src="https://storage.googleapis.com/webild/generated/logos/0b872b83-1ac0-4a87-8983-26b34d305976-1798773106419.png"
-                alt="Isaiah's team"
-                loading="eager"
-                decoding="async"
-                className="h-auto max-h-[40svh] w-[clamp(10rem,28vw,22rem)] object-contain drop-shadow-[0_12px_32px_rgba(0,0,0,0.55)]"
-              />
-            </div>
-          </ScrollPacedVideo>
-        </section>
+            <Media
+              src="https://storage.googleapis.com/webild/generated/logos/0b872b83-1ac0-4a87-8983-26b34d305976-1798773106419.png"
+              alt="Isaiah's team logo"
+              loading="eager"
+              decoding="async"
+              className="h-auto w-[min(18rem,62vw)] object-contain drop-shadow-[0_16px_40px_color-mix(in_srgb,var(--background)_75%,transparent)] sm:w-[min(22rem,48vw)]"
+            />
+          </section>
+        </ScrollPacedVideo>
       </div>
 
       <div id="about" data-webild-section="AboutPortraitHistory" data-webild-section-id="AboutPortraitHistory-1" data-section="about">
@@ -114,8 +115,8 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="services" data-webild-section="FeaturesParticleBento" data-webild-section-id="FeaturesParticleBento-1" data-section="services">
-        <FeaturesParticleBento
+      <div id="services" data-webild-section="FeaturesToolStackList" data-webild-section-id="FeaturesToolStackList-1" data-section="services">
+        <FeaturesToolStackList
           titleQuiet="How we help"
           title="you grow."
           toolsLabel="Your agent toolkit"
