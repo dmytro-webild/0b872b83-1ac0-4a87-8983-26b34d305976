@@ -79,7 +79,7 @@ const NavbarPillCollapse = ({ brand, logoSrc, avatarSrc, navItems, cta, menuText
                 <img src={logoSrc} alt={brand} loading="eager" decoding="async" className="h-[1.75rem] w-auto max-w-[min(16rem,50vw)] object-contain" />
               ) : (
                 <>
-                  {avatarSrc && <img src={avatarSrc} alt="" decoding="async" className="size-8 shrink-0 rounded-full object-cover" />}
+                  {avatarSrc && <img src={avatarSrc} alt="" decoding="async" className="size-8 shrink-0 rounded-full bg-black object-contain p-0.5" />}
                   <p className="truncate text-[length:var(--text-small)] font-semibold leading-[1.12] tracking-[-0.02em]">{brand}</p>
                 </>
               )}

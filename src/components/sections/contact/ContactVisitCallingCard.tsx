@@ -119,7 +119,7 @@ const ContactVisitCallingCard = ({
                   transition={{ duration: slow, ease, delay: 0.15 }}
                   className={cn("relative z-10 -mx-1 flex flex-col justify-between gap-[clamp(1.25rem,2.4vw,2rem)] rounded-[var(--radius-card)] bg-deep p-[clamp(1.125rem,2vw,1.5rem)] text-deep-foreground lg:-mx-3", rows.length > 0 && "-mt-7 lg:-mt-12")}
                 >
-                  {imageSrc && <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="size-14 shrink-0 rounded-full object-cover" />}
+                  {imageSrc && <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="size-14 shrink-0 rounded-full bg-black object-contain p-1" />}
                   <ul className="flex flex-col gap-3">
                     {ways.map((way) => (
                       <li key={`${way.label}-${way.href}`} className="min-w-0">

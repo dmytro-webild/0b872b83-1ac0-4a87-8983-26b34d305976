@@ -50,7 +50,7 @@ const SocialProofAvatarTicker = ({ label, rating = 5, avatars, logos, ariaLabel,
                   alt={face.imageAlt ?? ""}
                   loading="lazy"
                   decoding="async"
-                  className={cn("relative size-[clamp(2rem,2.6vw,2.25rem)] rounded-full object-cover ring-2 ring-background", i > 0 && "-ml-[0.625rem]")}
+                  className={cn("relative size-[clamp(2rem,2.6vw,2.25rem)] rounded-full bg-black object-contain p-0.5 ring-1 ring-[color-mix(in_srgb,var(--foreground)_22%,transparent)]", i > 0 && "-ml-[0.625rem]")}
                 />
               ))}
             </div>
