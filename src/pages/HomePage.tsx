@@ -195,7 +195,7 @@ export default function HomePage() {
           label="100+ team members"
           avatars={[
             {
-              imageSrc: "https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/uploaded-1798774873039-i78fzryf.png",
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/uploaded-1798774873039-i78fzryf.png?_wi=1",
               imageAlt: "Isaiah Stein monogram logo"
             }
           ]}
@@ -252,7 +252,7 @@ export default function HomePage() {
             titleQuiet: "Reach out to",
             title: "Isaiah Stein.",
             description: "Team leader at Isaiah's team. Book a 30-minute call to ask about joining and next steps.",
-            imageSrc: "https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/uploaded-1798774873039-i78fzryf.png",
+            imageSrc: "https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/uploaded-1798774873039-i78fzryf.png?_wi=2",
             imageAlt: "Isaiah Stein monogram logo",
             cta: {
               text: "Book a 30-min call",
@@ -280,7 +280,7 @@ export default function HomePage() {
           sentText="Thanks, our team will reply soon."
           sendingText="Sending..."
           errorText="Not sent, please try again"
-          imageSrc="https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/uploaded-1798774873039-i78fzryf.png"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/uploaded-1798774873039-i78fzryf.png?_wi=3"
           address=""
           phone=""
           email="isaiahstein.business@gmail.com"
