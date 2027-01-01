@@ -46,8 +46,8 @@ export default function Layout() {
           contacts={[
             {
               label: "Email",
-              text: "Email us",
-              href: "#contact"
+              text: "isaiahstein.business@gmail.com",
+              href: "mailto:isaiahstein.business@gmail.com"
             },
             {
               label: "Inquiries",
@@ -58,7 +58,7 @@ export default function Layout() {
           socials={[
             {
               text: "Instagram",
-              href: "#"
+              href: "https://www.instagram.com/theisaiahstein?dmpr=MWt3cTJsMGE2a2loZw%3D%3D&utm_source=qr"
             },
             {
               text: "Calendly",

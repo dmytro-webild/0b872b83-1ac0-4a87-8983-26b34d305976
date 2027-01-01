@@ -118,30 +118,40 @@ const FooterCycleWordmark = ({
               columns >= 4 && "xl:grid-cols-4",
             )}
           >
-            {contacts.map((contact, index) => (
-              <div key={`${index}-${contact.label}`} className="flex min-w-0 flex-col gap-3">
-                <p className="text-[length:var(--text-small)] font-medium leading-[1.2] text-[color-mix(in_srgb,var(--deep-foreground)_55%,var(--deep))]">{contact.label}</p>
-                <a
-                  href={contact.href}
-                  className="w-fit text-[length:var(--text-body-lg)] leading-[1.4] text-deep-foreground [overflow-wrap:anywhere] transition-colors duration-300 hover:text-[color-mix(in_srgb,var(--deep-foreground)_70%,var(--deep))]"
-                >
-                  {contact.text}
-                </a>
-              </div>
-            ))}
+            {contacts.map((contact, index) => {
+              const external = /^https?:\/\//.test(contact.href);
+              return (
+                <div key={`${index}-${contact.label}`} className="flex min-w-0 flex-col gap-3">
+                  <p className="text-[length:var(--text-small)] font-medium leading-[1.2] text-[color-mix(in_srgb,var(--deep-foreground)_55%,var(--deep))]">{contact.label}</p>
+                  <a
+                    href={contact.href}
+                    target={external ? "_blank" : undefined}
+                    rel={external ? "noopener noreferrer" : undefined}
+                    className="w-fit text-[length:var(--text-body-lg)] leading-[1.4] text-deep-foreground [overflow-wrap:anywhere] transition-colors duration-300 hover:text-[color-mix(in_srgb,var(--deep-foreground)_70%,var(--deep))]"
+                  >
+                    {contact.text}
+                  </a>
+                </div>
+              );
+            })}
             {socials.length > 0 && (
               <div className="flex min-w-0 flex-col gap-3">
                 <p className="text-[length:var(--text-small)] font-medium leading-[1.2] text-[color-mix(in_srgb,var(--deep-foreground)_55%,var(--deep))]">{socialsLabel}</p>
                 <div className="flex flex-wrap gap-1.5">
-                  {socials.map((social, index) => (
-                    <a
-                      key={`${index}-${social.href}`}
-                      href={social.href}
-                      className="inline-flex min-h-8 items-center rounded-full bg-deep-foreground px-3 text-[length:var(--text-label)] font-semibold leading-[1.12] text-deep transition-colors duration-300 hover:bg-[color-mix(in_srgb,var(--deep-foreground)_80%,var(--deep))]"
-                    >
-                      <p className="whitespace-nowrap">{social.text}</p>
-                    </a>
-                  ))}
+                  {socials.map((social, index) => {
+                    const external = /^https?:\/\//.test(social.href);
+                    return (
+                      <a
+                        key={`${index}-${social.href}`}
+                        href={social.href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                        className="inline-flex min-h-8 items-center rounded-full bg-deep-foreground px-3 text-[length:var(--text-label)] font-semibold leading-[1.12] text-deep transition-colors duration-300 hover:bg-[color-mix(in_srgb,var(--deep-foreground)_80%,var(--deep))]"
+                      >
+                        <p className="whitespace-nowrap">{social.text}</p>
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             )}

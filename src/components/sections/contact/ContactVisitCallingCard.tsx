@@ -11,6 +11,12 @@ import { directionsHref, emailHref, filledHours, phoneHref, todayKey, type Visit
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
+type ContactLink = {
+  label: string;
+  value: string;
+  href: string;
+};
+
 type ContactVisitCallingCardProps = VisitDetails & {
   titleQuiet?: string;
   title?: string;
@@ -18,6 +24,7 @@ type ContactVisitCallingCardProps = VisitDetails & {
   findLabel?: string;
   callLabel?: string;
   writeLabel?: string;
+  links?: ContactLink[];
   imageSrc?: string;
   imageAlt?: string;
   askTime?: boolean;
@@ -45,6 +52,7 @@ const ContactVisitCallingCard = ({
   findLabel = "Find me",
   callLabel = "Call me",
   writeLabel = "Write to me",
+  links = [],
   imageSrc,
   imageAlt = "",
   askTime = false,
@@ -70,6 +78,14 @@ const ContactVisitCallingCard = ({
     { value: address, href: directionsHref(address), external: true, label: findLabel },
     { value: phone, href: phoneHref(phone), external: false, label: callLabel },
     { value: email, href: emailHref(email), external: false, label: writeLabel },
+    ...links
+      .filter((link) => link.value.trim() && link.href.trim())
+      .map((link) => ({
+        value: link.value,
+        href: link.href,
+        external: /^https?:\/\//.test(link.href),
+        label: link.label,
+      })),
   ].filter((way) => way.value.trim());
   const fields = [
     { name: "name", type: "text", label: nameLabel, autoComplete: "name", min: undefined },
@@ -106,7 +122,7 @@ const ContactVisitCallingCard = ({
                   {imageSrc && <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="size-14 shrink-0 rounded-full object-cover" />}
                   <ul className="flex flex-col gap-3">
                     {ways.map((way) => (
-                      <li key={way.href} className="min-w-0">
+                      <li key={`${way.label}-${way.href}`} className="min-w-0">
                         <a href={way.href} target={way.external ? "_blank" : undefined} rel={way.external ? "noopener noreferrer" : undefined} className="group block min-w-0">
                           <p className="text-[length:var(--text-label)] font-medium leading-[1.4] text-deep-foreground/65">{way.label}</p>
                           <p className="text-[length:calc(var(--text-body-lg)*1.08)] font-medium leading-[1.3] tracking-[-0.03em] underline decoration-transparent underline-offset-4 transition-colors duration-300 group-hover:decoration-current [overflow-wrap:anywhere]">{way.value}</p>

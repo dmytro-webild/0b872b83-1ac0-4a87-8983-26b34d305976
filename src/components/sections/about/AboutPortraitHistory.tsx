@@ -74,13 +74,21 @@ const AboutPortraitHistory = ({
               </div>
               {socials.length > 0 && (
                 <ul className="flex flex-wrap gap-x-4 gap-y-2">
-                  {socials.map((social, i) => (
-                    <motion.li key={`${i}-${social.text}`} {...slide(i)}>
-                      <a href={social.href} className="btn-link whitespace-nowrap underline decoration-border underline-offset-4 hover:decoration-current">
-                        {social.text}
-                      </a>
-                    </motion.li>
-                  ))}
+                  {socials.map((social, i) => {
+                    const external = /^https?:\/\//.test(social.href);
+                    return (
+                      <motion.li key={`${i}-${social.text}`} {...slide(i)}>
+                        <a
+                          href={social.href}
+                          target={external ? "_blank" : undefined}
+                          rel={external ? "noopener noreferrer" : undefined}
+                          className="btn-link whitespace-nowrap underline decoration-border underline-offset-4 hover:decoration-current"
+                        >
+                          {social.text}
+                        </a>
+                      </motion.li>
+                    );
+                  })}
                 </ul>
               )}
             </div>
