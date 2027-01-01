@@ -83,11 +83,15 @@ export default function HomePage() {
           socials={[
             {
               text: "Instagram",
-              href: "#"
+              href: "https://www.instagram.com/theisaiahstein?dmpr=MWt3cTJsMGE2a2loZw%3D%3D&utm_source=qr"
             },
             {
-              text: "LinkedIn",
-              href: "#"
+              text: "Calendly",
+              href: "https://calendly.com/isaiahstein-business/30min"
+            },
+            {
+              text: "Email",
+              href: "mailto:isaiahstein.business@gmail.com"
             },
             {
               text: "Inquire",
@@ -263,12 +267,12 @@ export default function HomePage() {
           booking={{
             titleQuiet: "Reach out to",
             title: "Isaiah Stein.",
-            description: "Team leader at Isaiah's team. Send an inquiry to ask about joining and next steps.",
+            description: "Team leader at Isaiah's team. Book a 30-minute call to ask about joining and next steps.",
             imageSrc: "https://img.b2bpic.net/free-photo/confident-african-american-businessman-black-classic-jacket-thinking-about-business-while-holding-hand-chin-isolated-dark-background_613910-6615.jpg",
             imageAlt: "Confident African-American businessman in a black classic jacket, thinking about business while holding hand on chin. Isolated on a dark background.",
             cta: {
-              text: "Send an inquiry",
-              href: "#contact-visit-calling-card"
+              text: "Book a 30-min call",
+              href: "https://calendly.com/isaiahstein-business/30min"
             }
           }}
         />
@@ -295,7 +299,19 @@ export default function HomePage() {
           imageSrc="https://img.b2bpic.net/free-photo/portrait-successful-business-man-black-suit-grey-background_613910-2530.jpg"
           address=""
           phone=""
-          email=""
+          email="isaiahstein.business@gmail.com"
+          links={[
+            {
+              label: "Instagram",
+              value: "@theisaiahstein",
+              href: "https://www.instagram.com/theisaiahstein?dmpr=MWt3cTJsMGE2a2loZw%3D%3D&utm_source=qr"
+            },
+            {
+              label: "Book a call",
+              value: "30-min call on Calendly",
+              href: "https://calendly.com/isaiahstein-business/30min"
+            }
+          ]}
           hours={[]}
           askTime={false}
         />
