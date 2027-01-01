@@ -4,7 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { animate, motion, AnimatePresence, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionStyle, type MotionValue } from "motion/react";
+import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform, type MotionStyle, type MotionValue } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { primeVideo } from "@/components/kit/videoPlayback";
@@ -99,115 +99,172 @@ const ScrollPacedVideo = ({
   const sectionRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
-  const showLoader = !isLoaded;
+  const [hasError, setHasError] = useState(false);
   const shownTitles = still ? titles.slice(0, 1) : titles;
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
 
   useEffect(() => {
+    setHasError(false);
     const video = videoRef.current;
-    if (!video) {
+    if (!video || !videoSrc) {
       setIsLoaded(true);
       return;
     }
-    primeVideo(video);
 
-    const onReady = () => setIsLoaded(true);
-    if (video.readyState >= 2) setIsLoaded(true);
-    else video.addEventListener("loadeddata", onReady, { once: true });
+    setIsLoaded(video.readyState >= 2);
 
-    const timeout = setTimeout(() => setIsLoaded(true), 8000);
+    const onReady = () => {
+      setIsLoaded(true);
+      setHasError(false);
+      ScrollTrigger.refresh();
+    };
+    const onError = () => {
+      setHasError(true);
+      setIsLoaded(false);
+    };
+
+    if (video.readyState < 2) {
+      primeVideo(video);
+      video.addEventListener("loadeddata", onReady);
+      video.addEventListener("canplay", onReady);
+    }
+    video.addEventListener("error", onError);
+
     return () => {
       video.removeEventListener("loadeddata", onReady);
-      clearTimeout(timeout);
+      video.removeEventListener("canplay", onReady);
+      video.removeEventListener("error", onError);
     };
-  }, []);
+  }, [videoSrc]);
 
   useGSAP(
     () => {
-      if (!isLoaded || still) return;
+      if (still || !videoSrc || hasError) return;
       const video = videoRef.current;
+      const section = sectionRef.current;
+      if (!video || !section) return;
+
       let progress = 0;
+      let refreshRaf = 0;
+      let cancelled = false;
 
       const seek = () => {
-        if (!video || !video.duration || video.seeking) return;
-        const time = loadedTime(video, video.duration * progress);
+        const duration = video.duration;
+        if (!Number.isFinite(duration) || duration <= 0 || video.seeking) return;
+        const maxTime = duration > 0.1 ? duration - 0.05 : duration;
+        const target = Math.max(0, Math.min(maxTime, duration * progress));
+        const time = loadedTime(video, target);
+        if (!video.paused) video.pause();
         if (Math.abs(video.currentTime - time) > 0.02) video.currentTime = time;
       };
 
-      ScrollTrigger.create({
-        trigger: sectionRef.current,
+      const trigger = ScrollTrigger.create({
+        trigger: section,
         start: "top top",
         end: "bottom bottom",
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
+          progress = self.progress;
+          seek();
+        },
+        onRefresh: (self) => {
           progress = self.progress;
           seek();
         },
       });
 
-      video?.addEventListener("seeked", seek);
-      video?.addEventListener("loadedmetadata", seek);
-      video?.addEventListener("progress", seek);
-      video?.addEventListener("suspend", seek);
+      progress = trigger.progress;
+      seek();
+
+      const scheduleRefresh = () => {
+        if (cancelled || refreshRaf) return;
+        refreshRaf = window.requestAnimationFrame(() => {
+          refreshRaf = 0;
+          if (!cancelled) ScrollTrigger.refresh();
+        });
+      };
+
+      const ro = new ResizeObserver(scheduleRefresh);
+      ro.observe(document.body);
+      ro.observe(section);
+      document.fonts?.ready.then(scheduleRefresh);
+
+      const onMeta = () => {
+        scheduleRefresh();
+        seek();
+      };
+
+      video.addEventListener("seeked", seek);
+      video.addEventListener("loadedmetadata", onMeta);
+      video.addEventListener("canplay", seek);
+      video.addEventListener("progress", seek);
+      video.addEventListener("suspend", seek);
+
       return () => {
-        video?.removeEventListener("seeked", seek);
-        video?.removeEventListener("loadedmetadata", seek);
-        video?.removeEventListener("progress", seek);
-        video?.removeEventListener("suspend", seek);
+        cancelled = true;
+        if (refreshRaf) window.cancelAnimationFrame(refreshRaf);
+        ro.disconnect();
+        video.removeEventListener("seeked", seek);
+        video.removeEventListener("loadedmetadata", onMeta);
+        video.removeEventListener("canplay", seek);
+        video.removeEventListener("progress", seek);
+        video.removeEventListener("suspend", seek);
       };
     },
-    { scope: sectionRef, dependencies: [isLoaded, still], revertOnUpdate: true }
+    { scope: sectionRef, dependencies: [still, videoSrc, hasError], revertOnUpdate: true }
   );
 
   return (
-    <>
-      <AnimatePresence>
-        {showLoader && (
-          <motion.div
-            className="fixed inset-0 z-1001 flex items-center justify-center bg-background"
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-          >
-            <div className="size-8 animate-spin rounded-full border-2 border-muted border-t-foreground" />
-          </motion.div>
+    <div ref={sectionRef} className="relative" style={{ height: still ? "100svh" : scrollLength }}>
+      <div className={cn("sticky top-0 overflow-hidden w-full h-svh bg-background", className)}>
+        {posterSrc && (
+          <img
+            src={posterSrc}
+            alt=""
+            aria-hidden="true"
+            loading="eager"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
         )}
-      </AnimatePresence>
-
-      <div ref={sectionRef} className="relative" style={{ height: still ? "100svh" : scrollLength }}>
-        <div className={cn("sticky top-0 overflow-hidden w-full h-svh", className)}>
-          {videoSrc ? (
-            <video
-              ref={videoRef}
-              src={videoSrc}
-              poster={posterSrc}
-              muted
-              playsInline
-              preload="auto"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          ) : (
-            <img
-              src="https://img.b2bpic.net/free-photo/adult-women-working-office_23-2148499897.jpg"
-              alt="modern professional office interior"
-              className="absolute inset-0 w-full h-full object-cover"
-            />
-          )}
-          {shownTitles.length > 0 && (
-            <div className="absolute inset-0 z-10 bg-black/40">
-              {!showLoader &&
-                shownTitles.map((text, i) => <ZoomTitle key={text} text={text} index={i} count={shownTitles.length} progress={scrollYProgress} reduce={!!reduceMotion} />)}
-            </div>
-          )}
-          <motion.div
-            className="relative z-10 h-full"
-            initial={{ opacity: 0, y: 30 }}
-            animate={!showLoader ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {children}
-          </motion.div>
-        </div>
+        {videoSrc ? (
+          <video
+            ref={videoRef}
+            src={videoSrc}
+            poster={posterSrc}
+            muted
+            playsInline
+            preload="auto"
+            className={cn(
+              "absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-[var(--ease-out)]",
+              isLoaded && !hasError ? "opacity-100" : "opacity-0"
+            )}
+          />
+        ) : !posterSrc ? (
+          <img
+            src="https://img.b2bpic.net/free-photo/adult-women-working-office_23-2148499897.jpg"
+            alt="modern professional office interior"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        ) : null}
+        {shownTitles.length > 0 && (
+          <div className="absolute inset-0 z-10 bg-black/40">
+            {shownTitles.map((text, i) => (
+              <ZoomTitle key={text} text={text} index={i} count={shownTitles.length} progress={scrollYProgress} reduce={!!reduceMotion} />
+            ))}
+          </div>
+        )}
+        <motion.div
+          className="relative z-10 h-full"
+          initial={reduceMotion ? false : { opacity: 0.001, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {children}
+        </motion.div>
       </div>
-    </>
+    </div>
   );
 };
 
