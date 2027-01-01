@@ -27,7 +27,7 @@ export default function HomePage() {
           primaryButton={{
             text: "Send an inquiry",
             href: "#contact-visit-calling-card",
-            avatarSrc: "https://img.b2bpic.net/free-photo/portrait-handsome-confident-stylish-hipster-lambersexual-model-sexy-modern-man-dressed-elegant-black-suit-fashion-male-posing-studio-dark-background-looking-camera_158538-21671.jpg",
+            avatarSrc: "https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/uploaded-1798774873039-i78fzryf.png",
             youText: "Isaiah Stein, Team Leader"
           }}
           images={[
@@ -195,24 +195,8 @@ export default function HomePage() {
           label="100+ team members"
           avatars={[
             {
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-sexy-handsome-fashion-businessman-model-dressed-elegant-blue-suit-posing-street-background-metrosexual_158538-10533.jpg",
-              imageAlt: "Portrait of sexy handsome fashion businessman model dressed in elegant blue suit posing on street background. Metrosexual"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/young-business-woman-white-background-business-job_185193-110287.jpg",
-              imageAlt: "Young business woman on white background business and job"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/handsome-young-businessman-walking-outdoors_171337-19893.jpg",
-              imageAlt: "Handsome young businessman walking outdoors"
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/portrait-smiling-blonde-businesswoman-formal-dressed-isolated-dark-textured-background_613910-5399.jpg",
-              imageAlt: "Portrait of a smiling blonde businesswoman formal dressed. Isolated on a dark textured background."
-            },
-            {
-              imageSrc: "https://img.b2bpic.net/free-photo/young-freelance-worker-wearing-eyeglasses-while-working-office_637285-2748.jpg",
-              imageAlt: "Young freelance worker wearing eyeglasses while working in the office"
+              imageSrc: "https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/uploaded-1798774873039-i78fzryf.png",
+              imageAlt: "Isaiah Stein monogram logo"
             }
           ]}
           logos={[
@@ -268,8 +252,8 @@ export default function HomePage() {
             titleQuiet: "Reach out to",
             title: "Isaiah Stein.",
             description: "Team leader at Isaiah's team. Book a 30-minute call to ask about joining and next steps.",
-            imageSrc: "https://img.b2bpic.net/free-photo/confident-african-american-businessman-black-classic-jacket-thinking-about-business-while-holding-hand-chin-isolated-dark-background_613910-6615.jpg",
-            imageAlt: "Confident African-American businessman in a black classic jacket, thinking about business while holding hand on chin. Isolated on a dark background.",
+            imageSrc: "https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/uploaded-1798774873039-i78fzryf.png",
+            imageAlt: "Isaiah Stein monogram logo",
             cta: {
               text: "Book a 30-min call",
               href: "https://calendly.com/isaiahstein-business/30min"
@@ -286,7 +270,7 @@ export default function HomePage() {
           findLabel="Find us online"
           callLabel="Call us"
           writeLabel="Write to us"
-          imageAlt="Portrait of successful business man in a black suit on grey background."
+          imageAlt="Isaiah Stein monogram logo"
           nameLabel="Your name"
           emailLabel="Your email"
           dayLabel="Day"
@@ -296,7 +280,7 @@ export default function HomePage() {
           sentText="Thanks, our team will reply soon."
           sendingText="Sending..."
           errorText="Not sent, please try again"
-          imageSrc="https://img.b2bpic.net/free-photo/portrait-successful-business-man-black-suit-grey-background_613910-2530.jpg"
+          imageSrc="https://storage.googleapis.com/webild/users/user_3O5ggs2vDT8MN7HgNyejjBZqmZP/uploaded-1798774873039-i78fzryf.png"
           address=""
           phone=""
           email="isaiahstein.business@gmail.com"

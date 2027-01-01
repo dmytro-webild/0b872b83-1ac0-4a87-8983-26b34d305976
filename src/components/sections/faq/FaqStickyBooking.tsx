@@ -106,7 +106,7 @@ const FaqStickyBooking = ({ titleQuiet, title, items, booking, ariaLabel, classN
             alt={booking.imageAlt ?? ""}
             loading="lazy"
             decoding="async"
-            className="size-16 rounded-full object-cover"
+            className="size-16 rounded-full bg-black object-contain p-1 ring-1 ring-[color-mix(in_srgb,var(--foreground)_22%,transparent)]"
           />
           <LaunchfolioTwoTone as="h3" quiet={booking.titleQuiet} strong={booking.title} className="mt-[clamp(1.5rem,2.4vw,2rem)] text-[length:var(--text-h3)] leading-[1.15] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)]" />
           {booking.description && (

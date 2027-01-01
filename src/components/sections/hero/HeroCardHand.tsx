@@ -117,7 +117,7 @@ const HeroCardHand = ({
                 <a href={primaryButton.href} data-hero-button className={cn("btn-primary group w-full sm:w-auto", primaryButton.avatarSrc && "pl-2.5")}>
                   {primaryButton.avatarSrc && (
                     <div className="flex shrink-0 items-center">
-                      <Media src={primaryButton.avatarSrc} alt="" decoding="async" className="relative z-[1] size-6 shrink-0 rounded-full object-cover" />
+                      <Media src={primaryButton.avatarSrc} alt="" decoding="async" className="relative z-[1] size-6 shrink-0 rounded-full bg-black object-contain" />
                       <p
                         aria-hidden="true"
                         className="flex h-6 w-0 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary-foreground text-[0.5625rem] font-semibold leading-none tracking-[-0.02em] text-primary opacity-0 transition-[width,margin,opacity] duration-[400ms] ease-[var(--ease-out)] group-hover:-ml-1.5 group-hover:w-6 group-hover:opacity-100"
